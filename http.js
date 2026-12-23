@@ -9,7 +9,7 @@ dotenv.config();
 const app = createMcpExpressApp();
 const PORT = process.env.PORT || 3000;
 
-app.post("/mcp", async (req, res) => {
+app.use("/mcp", async (req, res) => {
   const server = new McpServer({
     name: "my-mcp-server",
     version: "1.0.0",
