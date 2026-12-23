@@ -2,8 +2,12 @@ import { createMcpExpressApp } from "@modelcontextprotocol/express";
 import { NodeStreamableHTTPServerTransport } from "@modelcontextprotocol/node";
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const app = createMcpExpressApp();
+const PORT = process.env.PORT || 3000;
 
 app.use("/mcp", async (req, res) => {
   const server = new McpServer({ name: "my-mcp-server", version: "1.0.0" });
@@ -27,6 +31,6 @@ app.use("/mcp", async (req, res) => {
   await transport.handleRequest(req, res, req.body);
 });
 
-app.listen(3000, () => {
-  console.log("Server is running on http://localhost:3000");
+app.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
 });
