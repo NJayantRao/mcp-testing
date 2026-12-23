@@ -6,8 +6,12 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-const app = createMcpExpressApp();
 const PORT = process.env.PORT || 3000;
+
+const app = createMcpExpressApp({
+  host: "0.0.0.0",
+});
+
 app.get("/health", (req, res) => {
   res.status(200).json({
     status: "ok",
