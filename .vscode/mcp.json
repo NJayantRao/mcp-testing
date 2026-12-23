@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "greeting-server": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}\\index.js"],
+      "cwd": "${workspaceFolder}"
+    },
+    "http-mcp-server": {
+      "url": "http://localhost:3000/mcp",
+      "type": "http"
+    }
+  }
+}
